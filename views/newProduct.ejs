@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Create a new product</h1>
+
+    <form action="/products" method="POST">
+      <label for="productId"></label>
+      <input
+        type="text"
+        name="name"
+        id="productId"
+        placeholder="product name"
+      />
+
+      <label for="priceId"></label>
+      <input
+        type="number"
+        name="price"
+        id="priceId"
+        placeholder="enter price"
+      />
+      <label for="category">Category:</label>
+      <select name="category" id="category" required>
+        <option value="clothing">Clothing</option>
+        <option value="Laptops">Laptops</option>
+        <option value="phone">Phone</option>
+      </select>
+      <br /><br />
+
+      <button type="submit">Add Product</button>
+      <a href="/products">Back</a>
+    </form>
+  </body>
+</html>

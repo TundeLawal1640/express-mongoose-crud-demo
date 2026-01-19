@@ -130,7 +130,33 @@ app.get("/products/:id", async (req, res) => {
   res.render("showProductDetails", { product });
 });
 
-// 5. Delete product
+// render details of product to edit
+app.get("/products/:id/edit", async (req, res) => {
+  const { id } = req.params;
+
+  // Manual validation to prevent CastError/Crash
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(404).send("Invalid Product ID format");
+  }
+
+  const editProduct = await Product.findById(id);
+  if (!editProduct) {
+    return res.status(404).send("Product not found");
+  }
+  res.render("edit", { editProduct });
+});
+
+// 5. Edit product
+app.post("/products/:id/edit", async (req, res) => {
+  const { id } = req.params;
+  const editProduct = await Product.findById(id);
+  if (!editProduct) {
+    return res.status(404).send("page not found");
+  }
+  res.render("edit", { editProduct });
+});
+
+// 6. Delete product
 app.delete("/products/:id", async (req, res) => {
   const { id } = req.params;
   await Product.findByIdAndDelete(id);

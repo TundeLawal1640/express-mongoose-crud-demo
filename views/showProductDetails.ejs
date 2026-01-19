@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= product.name %></title>
+  </head>
+  <body>
+    <!-- Displaying product details -->
+    <strong> <%= product.name %> </strong><br />
+    <ul>
+      <li>$<%= product.price %></li>
+      <li><%= product.category %></li>
+      <li><%= product._id %></li>
+    </ul>
+    <br /><br />
+
+    <!-- editing the product details -->
+    <form action="/products/<%= product._id %>/edit?_method=PUT" method="GET">
+      <button>edit</button>
+    </form>
+
+    <!-- form that submit product to be deleted -->
+    <form action="/products/<%=product._id%>?_method=DELETE" method="POST">
+      <button
+        onclick="
+          return confirm('Are you sure you want to delete this product?');
+        "
+      >
+        delete
+      </button>
+    </form>
+
+    <a href="/products">Back</a>
+  </body>
+</html>
